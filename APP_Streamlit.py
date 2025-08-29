@@ -91,7 +91,7 @@ def mostrar_resumo(nome):
     st.line_chart(contagem)
 
     horas_dia = df_filtrado.groupby(df_filtrado["Data"].dt.date)["Horas"].sum()
-    st.line_chart(horas_dia)
+    st.bar_chart(horas_dia)
 
 def mostrar_ranking(periodo="semanal"):
     df = carregar_registros()
@@ -184,4 +184,5 @@ elif aba == "Gerenciar pessoas":
             pessoas_existentes.append(novo_nome)
             salvar_pessoas(pessoas_existentes)
             st.success(f"{novo_nome} adicionada com sucesso! 🚀")
+
 
